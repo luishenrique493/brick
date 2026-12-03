@@ -1,0 +1,300 @@
+:root {
+  --bg: #16110e;
+  --surface: #241b16;
+  --card: #2c221c;
+  --line: rgba(244, 236, 228, 0.08);
+  --text: #f4ece4;
+  --muted: #b9a89a;
+  --accent: #e06a3a;
+  --accent-2: #ffb088;
+  --profit: #8ad7a6;
+  --loss: #ef8b8b;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  padding: calc(20px + var(--safe-top)) 18px calc(108px + var(--safe-bottom));
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.brand {
+  margin: 0 0 4px;
+  letter-spacing: 0.28em;
+  font-size: 12px;
+  color: var(--accent-2);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 650;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+.ghost,
+.primary,
+.fab {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--accent-2);
+  padding: 8px 0;
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+  border-radius: 14px;
+  padding: 13px 18px;
+  font-weight: 650;
+}
+
+.full {
+  width: 100%;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 22px 0 28px;
+}
+
+.totals article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.totals .profit {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #3a241c, #2a1c16 55%, #1d1612);
+}
+
+.totals span,
+.hero-totals span,
+.list-head p,
+.hint,
+.preview,
+.eyebrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.totals strong,
+.hero-totals strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sales,
+#reportList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sales li,
+#reportList li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 14px 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sale-name,
+.report-title {
+  font-weight: 650;
+}
+
+.sale-meta,
+.report-meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.sale-profit.good,
+.report-profit.good {
+  color: var(--profit);
+}
+
+.sale-profit.bad,
+.report-profit.bad {
+  color: var(--loss);
+}
+
+.delete {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  padding: 0;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 36px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+}
+
+.fab {
+  position: fixed;
+  left: 18px;
+  right: 18px;
+  bottom: calc(18px + var(--safe-bottom));
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--accent);
+  color: white;
+  border-radius: 18px;
+  padding: 16px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 5, 0.62);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(12px + var(--safe-bottom));
+  z-index: 20;
+}
+
+.sheet.hidden {
+  display: none;
+}
+
+.card {
+  width: min(480px, 100%);
+  background: var(--card);
+  border-radius: 24px 24px 18px;
+  padding: 10px 18px 18px;
+  box-shadow: var(--shadow);
+}
+
+.handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(244, 236, 228, 0.18);
+  margin: 6px auto 16px;
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+input {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  background: #1a1411;
+  color: var(--text);
+  border-radius: 14px;
+  padding: 13px 14px;
+  font: inherit;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.report-hero {
+  padding-bottom: 22px;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 8px 0 8px;
+}
+
+.hero-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.hero-totals div {
+  background: #1a1411;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.reports-card {
+  max-height: 82vh;
+  overflow: auto;
+}
+
+@media (min-width: 720px) {
+  body {
+    background:
+      radial-gradient(circle at top, #3a241c, transparent 28%),
+      var(--bg);
+  }
+}

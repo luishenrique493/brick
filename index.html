@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#16110e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BRICK" />
+    <meta
+      name="description"
+      content="Anote vendas do mês e veja o lucro quando o mês virar."
+    />
+    <title>BRICK</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div>
+          <p class="brand">BRICK</p>
+          <h1 id="monthTitle">Dezembro</h1>
+        </div>
+        <button class="ghost" id="openReports" type="button">Relatórios</button>
+      </header>
+
+      <section class="totals" aria-label="Resumo do mês">
+        <article>
+          <span>Vendas</span>
+          <strong id="totalSales">R$ 0,00</strong>
+        </article>
+        <article>
+          <span>Custo</span>
+          <strong id="totalCost">R$ 0,00</strong>
+        </article>
+        <article class="profit">
+          <span>Lucro</span>
+          <strong id="totalProfit">R$ 0,00</strong>
+        </article>
+      </section>
+
+      <section class="list-head">
+        <h2>Vendas deste mês</h2>
+        <p id="saleCount">Nenhuma venda ainda</p>
+      </section>
+
+      <ul class="sales" id="saleList"></ul>
+    </div>
+
+    <button class="fab" id="openForm" type="button">Nova venda</button>
+
+    <div class="sheet hidden" id="formSheet" hidden>
+      <form class="card" id="saleForm">
+        <div class="handle"></div>
+        <h2>Anotar venda</h2>
+        <label>
+          Produto
+          <input id="product" name="product" autocomplete="off" placeholder="Ex: camiseta preta" required />
+        </label>
+        <label>
+          Quanto paguei
+          <input id="cost" name="cost" inputmode="decimal" placeholder="0,00" required />
+        </label>
+        <label>
+          Por quanto vendi
+          <input id="price" name="price" inputmode="decimal" placeholder="0,00" required />
+        </label>
+        <label>
+          Data
+          <input id="date" name="date" type="date" required />
+        </label>
+        <p class="preview">Lucro desta venda: <strong id="profitPreview">R$ 0,00</strong></p>
+        <div class="actions">
+          <button class="ghost" type="button" id="cancelForm">Cancelar</button>
+          <button class="primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="sheet hidden" id="reportsSheet" hidden>
+      <div class="card reports-card">
+        <div class="handle"></div>
+        <h2>Relatórios</h2>
+        <p class="hint">Quando o mês acaba, o BRICK fecha aquele bloco e começa um novo.</p>
+        <ul id="reportList"></ul>
+        <button class="ghost full" type="button" id="closeReports">Fechar</button>
+      </div>
+    </div>
+
+    <div class="sheet hidden" id="monthEndSheet" hidden>
+      <div class="card report-hero">
+        <p class="eyebrow">Novo mês</p>
+        <h2 id="closedMonthTitle">Dezembro passou</h2>
+        <p>Essas foram suas vendas. Venha ver seu relatório.</p>
+        <div class="hero-totals">
+          <div>
+            <span>Vendeu</span>
+            <strong id="closedSales">R$ 0,00</strong>
+          </div>
+          <div>
+            <span>Lucrou</span>
+            <strong id="closedProfit">R$ 0,00</strong>
+          </div>
+        </div>
+        <button class="primary full" type="button" id="dismissReport">Começar o mês novo</button>
+      </div>
+    </div>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
