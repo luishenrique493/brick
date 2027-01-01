@@ -30,6 +30,7 @@
         <button class="ghost" id="openReports" type="button">Relatórios</button>
       </header>
 
+      <nav class="tabs"><button type="button" data-tab="sales" class="on">Vendas</button><button type="button" data-tab="vehicles">Veículos</button></nav>
       <section class="totals" aria-label="Resumo do mês">
         <article>
           <span>Vendas</span>
@@ -46,11 +47,12 @@
       </section>
 
       <section class="list-head">
-        <h2>Vendas deste mês</h2>
+        <h2 id="listTitle">Vendas deste mês</h2>
         <p id="saleCount">Nenhuma venda ainda</p>
       </section>
 
       <ul class="sales" id="saleList"></ul>
+      <div id="older" hidden><h2>Meses anteriores</h2><ul class="sales" id="olderList"></ul></div>
     </div>
 
     <button class="fab" id="openForm" type="button">Nova venda</button>
@@ -58,15 +60,17 @@
     <div class="sheet hidden" id="formSheet" hidden>
       <form class="card" id="saleForm">
         <div class="handle"></div>
-        <h2>Anotar venda</h2>
+        <h2 id="formTitle">Anotar venda</h2>
         <label>
-          Produto
+          <span id="nameLabel">Produto</span>
           <input id="product" name="product" autocomplete="off" placeholder="Ex: camiseta preta" required />
         </label>
         <label>
-          Quanto paguei
+          <span id="costLabel">Quanto paguei</span>
           <input id="cost" name="cost" inputmode="decimal" placeholder="0,00" required />
         </label>
+        <label class="car">Custos de impostos<input id="tax" inputmode="decimal" placeholder="0,00" /></label>
+        <label class="car">Custos de peças<input id="parts" inputmode="decimal" placeholder="0,00" /></label>
         <label>
           Por quanto vendi
           <input id="price" name="price" inputmode="decimal" placeholder="0,00" required />
@@ -75,6 +79,9 @@
           Data
           <input id="date" name="date" type="date" required />
         </label>
+        <label class="car">Descrição dos gastos<textarea id="notes" rows="4" placeholder="Ex: pneus 1.200, pintura 800"></textarea></label>
+        <label>Fotos<input id="photos" type="file" accept="image/*" multiple /></label>
+        <div class="thumbs" id="thumbs"></div>
         <p class="preview">Lucro desta venda: <strong id="profitPreview">R$ 0,00</strong></p>
         <div class="actions">
           <button class="ghost" type="button" id="cancelForm">Cancelar</button>
@@ -112,6 +119,8 @@
       </div>
     </div>
 
+    <div class="viewer" id="viewer" hidden></div>
+    <input id="addPhotos" type="file" accept="image/*" multiple hidden />
     <script src="./js/app.js"></script>
   </body>
 </html>
