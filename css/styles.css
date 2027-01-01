@@ -298,3 +298,24 @@ input {
       var(--bg);
   }
 }
+
+input,textarea{display:block;width:100%;min-width:0;max-width:100%;font-size:16px}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+textarea{margin-top:6px;border:1px solid var(--line);background:#1a1411;color:var(--text);border-radius:14px;padding:13px 14px;font-family:inherit}
+.card{max-height:100%;overflow-y:auto;overflow-x:hidden}
+.sheet{padding-top:calc(12px + var(--safe-top))}
+.car,.viewer[hidden],#older[hidden]{display:none}
+.is-car .car{display:block}
+.tabs{display:flex;gap:8px;margin-top:18px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font:inherit}
+.tabs .on{background:var(--accent);color:#fff}
+.totals{margin-top:12px}
+#older h2{margin:20px 0 12px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}
+.thumbs span{text-align:center;font-size:12px}
+.sales li>div:first-child{min-width:0;overflow-wrap:anywhere}
+.notes{white-space:pre-wrap;font-size:13px;margin-top:6px}
+.viewer{position:fixed;inset:0;z-index:30;background:#000e;display:flex;align-items:center;justify-content:center}
+.viewer img{max-width:100%;max-height:100%}
